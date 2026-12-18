@@ -1,0 +1,46 @@
+# Memasang situs ke GitHub Pages secara otomatis setiap kali Anda mengunggah (push) perubahan ke cabang main.
+# Syarat sekali saja: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+name: Deploy ke GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # juga bisa dijalankan manual lewat tab Actions > Run workflow
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Kumpulkan berkas situs saja
+        run: |
+          mkdir _site
+          cp index.html verif.html app.js style.css config.js sw.js manifest.webmanifest robots.txt _site/
+          cp -r icons _site/icons
+          touch _site/.nojekyll
+
+      - name: Aktifkan Pages
+        uses: actions/configure-pages@v5
+
+      - name: Unggah artefak
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

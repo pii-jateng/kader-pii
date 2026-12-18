@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e7490">
+<meta name="application-name" content="Portal PII">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PII">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Portal PII</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+<script src="config.js"></script>
+<script>
+(function(){var P=window.PORTAL||{};
+if(/[?&]verif=/.test(location.search)){location.replace('verif.html'+location.search);return}
+if(P.API_URL){try{var v=localStorage.getItem('boot2v')||'';window.__bootVer=v;window.__boot=1;
+window.__bootP=fetch(P.API_URL,{method:'POST',body:JSON.stringify({fn:'getBootstrap',args:[v]})}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw new Error((j&&j.galat)||'gagal');return j.hasil});
+window.__bootP.catch(function(){})}catch(e){}}})();
+</script>
+<link rel="stylesheet" href="style.css?v=f20f9249">
+</head>
+<body>
+<header class="top"><div class="w">
+  <a href="javascript:void(0)" data-go="beranda" class="brand"><span class="logo" id="lg">P</span><span><span id="bn">PORTAL PII</span><small id="bs">PELAJAR ISLAM INDONESIA</small></span></a>
+  <nav class="nav" id="nv"></nav><span class="sp"></span>
+  <button class="ib" id="inst" hidden aria-label="Pasang aplikasi" title="Pasang aplikasi"></button>
+  <button class="ib pill" id="th" aria-label="Ganti tema"></button>
+  <a href="javascript:void(0)" class="ib" id="ac" role="button" aria-label="Menu akun" aria-haspopup="menu" aria-expanded="false"></a>
+</div></header>
+<div class="um" id="um" role="menu" hidden></div>
+
+<main class="w">
+<!-- BERANDA -->
+<section class="pg" id="p-beranda">
+  <div class="bnr" id="bnr" hidden></div>
+  <div class="hhero">
+    <div><h1 id="hh">&nbsp;</h1><p id="hs" class="mu" style="margin:12px 0 18px;max-width:560px"></p>
+      <div class="row"><a class="btn" href="javascript:void(0)" data-go="kta">Akses KTA Anggota</a><a class="btn g" href="javascript:void(0)" data-go="agenda">Jelajahi Agenda</a></div></div>
+    <aside class="card"><div class="hd" style="margin-bottom:8px"><h3 id="hnxt">Agenda terdekat</h3><a class="xs" style="color:var(--ac)" href="javascript:void(0)" data-go="agenda">Semua agenda</a></div><div id="hnx"><div class="sk"></div></div></aside>
+  </div>
+  <div class="kpi" id="stt"></div>
+  <div class="sec" style="margin-top:30px"><h2 id="hput">Pustaka terbaru</h2><a class="xs" style="color:var(--ac)" href="javascript:void(0)" data-go="pustaka">Buka pustaka</a></div>
+  <div class="bkg" id="hpu"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+  <div id="hhubw" hidden><div class="sec" style="margin-top:30px"><div><h2 id="hhubt">Hub Organisasi</h2><p class="mu xs" id="hhubs" style="margin-top:2px"></p></div><a class="xs" style="color:var(--ac)" href="javascript:void(0)" data-go="pengurus">Buka hub</a></div><div class="hubg hubh" id="hhub"></div></div>
+</section>
+
+<!-- KTA -->
+<section class="pg" id="p-kta">
+  <div class="hd"><div><div class="row" style="align-items:center;gap:8px;flex-wrap:nowrap"><h2 id="hkj">KTA digital</h2><span id="hkedit"></span></div><p class="mu" id="hki" style="max-width:640px;margin-top:4px;display:none"></p></div><div class="row" id="kact"></div></div>
+  <div id="kbody"></div>
+</section>
+
+
+<!-- HUB -->
+<section class="pg" id="p-pengurus">
+  <div id="hgpv"></div>
+  <div class="card gate" id="hubgate" hidden><span class="logo" id="hgi"></span><div class="row" style="justify-content:center;align-items:center;gap:8px;flex-wrap:nowrap"><h3 id="hgt">Hub Organisasi</h3><span id="hgedit"></span></div><p class="mu" id="hgp"></p><div id="hgx"></div><button class="btn" id="hgb" data-go="kta">Masuk sebagai anggota</button></div>
+  <div id="hubmain">
+  <div class="hh">
+    <div class="tp"><div><div class="row" style="align-items:center;gap:8px;flex-wrap:nowrap"><h2 id="hhj">Hub Organisasi</h2><span id="hhedit"></span></div><p class="mu" id="hhi" style="max-width:640px">Pusat direktori dan sumber daya digital: rekomendasi aplikasi pengelola organisasi dan format administrasi dalam satu pintu. Pilih kebutuhan Anda, unduh formatnya, atau pasang aplikasi pendukungnya sesuai kebutuhan divisi.</p></div><span class="chip" id="hcnt">4 bidang</span></div>
+    <div class="sb"><div class="sbx"><span id="hsi"></span><input id="hq" placeholder="Cari aplikasi, format surat, kebutuhan divisi…" autocomplete="off"></div><div class="fl" id="hbc"></div><div class="hfl"><div class="fl" id="hjf"></div><select id="hdv" aria-label="Filter divisi" hidden></select></div></div>
+  </div>
+  <div id="hedit"></div>
+  <div class="hubg" id="hub"><div class="sk"></div><div class="sk"></div></div>
+  <div class="card ban"><div style="display:flex;gap:14px;align-items:center"><span class="logo" id="hbi"></span><div><h3 id="hbj">Satu pintu untuk alat kerja organisasi</h3><p class="mu xs" id="hbp">Pilih format atau aplikasi sesuai kebutuhan divisi, lalu pasang dan gunakan secara mandiri.</p></div><span id="hbedit"></span></div><button class="btn g" id="hbr">Lihat Daftar Lengkap</button></div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section class="pg" id="p-agenda">
+  <div class="hh">
+    <div class="tp"><div class="row" style="align-items:center;gap:8px;flex-wrap:nowrap"><h2 id="hagj">Agenda dan kalender kegiatan</h2><span id="hagedit"></span></div><div id="agadd"></div></div>
+    <p class="mu" id="hagi" style="max-width:640px">Jadwal pelatihan kepemimpinan, musyawarah wilayah, kajian pemikiran, dan konsolidasi kader di seluruh jejaring pimpinan daerah dan wilayah.</p></div>
+  <div class="kpi" id="am" style="margin-bottom:22px"></div>
+  <div class="ag">
+    <div class="card" id="acal"><div class="hd" style="margin:0 0 10px;align-items:center"><h3 id="cm"></h3><div class="row"><button class="ib" id="cp" aria-label="Sebelumnya"></button><button class="ib" id="cn" aria-label="Berikutnya"></button></div></div>
+      <div class="cg" id="cg"></div><div class="wk" id="wk"></div>
+      <div class="lg"><span><i class="d1"></i>Kaderisasi Intensif</span><span><i class="d2"></i>Forum Terbuka</span></div></div>
+    <div class="al"><div class="fl" id="afl" style="margin-bottom:14px"></div><div id="alist"><div class="sk"></div></div></div>
+    <div class="as"><div class="card"><div class="hd" style="margin-bottom:6px"><h3>Agenda Terdekat</h3><span class="mu xs">Linimasa Waktu</span></div><div id="anx"></div></div>
+      <div class="card" style="margin-top:16px"><div class="hd" style="margin:0;align-items:center;gap:8px"><h3 id="apj">Pengingat keikutsertaan</h3><span id="apedit"></span></div><p class="mu xs" id="api" style="margin:8px 0 12px">Validasi KTA digital aktif merupakan syarat wajib administratif pendaftaran pelatihan formal kaderisasi PII.</p>
+        <div class="chk" id="ak1"><span id="c1"></span><span id="ct1">KTA Digital Terverifikasi</span></div><div class="chk" id="ak2"><span id="c2"></span><span id="ct2">Surat Mandat Rekomendasi Pimpinan</span></div><div class="chk" id="ak3"><span id="c3"></span><span id="ct3">Sertifikat Kelulusan Jenjang Prasyarat</span></div>
+        <button class="btn g" data-go="kta" id="apb" style="width:100%;margin-top:12px"><span id="c4"></span> <span id="apt">Cek Status Validitas KTA</span></button></div></div>
+  </div>
+</section>
+
+<!-- PUSTAKA -->
+<section class="pg" id="p-pustaka">
+  <div class="hh"><div class="row" style="align-items:center;gap:8px;flex-wrap:nowrap"><h2 id="hpj">Pustaka dan literasi kader</h2><span id="hpedit"></span></div><p class="mu" id="hpi" style="max-width:640px;margin-top:4px">Buku Saku dan Modul Organisasi (khusus anggota), E-Book umum, serta Warta dari seluruh eselon.</p></div>
+  <div id="pshare"></div>
+  <div class="sb" style="margin:0 0 14px"><div class="sbx"><span></span><input id="q" placeholder="Cari judul, penulis, atau kata kunci…" autocomplete="off"></div></div>
+  <div class="fl" id="pfl" style="margin-bottom:16px"></div>
+  <div id="pbody"><div class="sk"></div></div>
+</section>
+
+<!-- ESELON (Admin & Super Admin) -->
+<section class="pg" id="p-eselon">
+  <div class="hh"><h2>Eselon</h2><p class="mu" style="max-width:680px;margin-top:4px">Susunan kepengurusan bertingkat. Setiap eselon berada di bawah induknya dan memiliki folder sendiri berisi agenda, anggota, serta kop dan tanda tangan.</p></div>
+  <div class="esl"><nav class="card esn" id="esn"><div class="sk"></div></nav><div id="esb"></div></div>
+</section>
+
+<!-- PANEL PENGELOLA -->
+<section class="pg" id="p-panel">
+  <div class="hh"><div class="row" style="align-items:center;gap:10px"><h2 style="margin:0">Panel pengelola</h2><span class="rb" id="pnr"></span></div>
+    <p class="mu" id="pns" style="max-width:700px;margin-top:6px"></p></div>
+  <div class="fl" id="pntb" style="margin-bottom:14px"></div>
+  <div id="pnb"><div class="sk"></div></div>
+</section>
+
+<div class="mo" id="mq"><div class="md" id="mqb"></div></div>
+<div class="mo" id="mp"><div class="md">
+  <div class="hd" style="margin-bottom:6px"><div><h3>Cetak & Unduh KTA</h3><p class="mu xs">Pilih salah satu format.</p></div><button class="ib" onclick="closeM()" aria-label="Tutup"></button></div>
+  <label class="op"><input type="radio" name="fm" value="pdf" checked><span><b>Dokumen PDF</b> <span class="chip">Direkomendasikan</span><br><span class="mu xs">Ukuran kartu 85,6 × 53,98 mm (depan & belakang).</span></span></label>
+  <label class="op"><input type="radio" name="fm" value="png"><span><b>Gambar PNG</b><br><span class="mu xs">Resolusi tinggi untuk disimpan di ponsel atau dibagikan.</span></span></label>
+  <div class="row" style="margin-top:18px"><button class="btn g" onclick="closeM()">Batal</button><button class="btn" id="dl" style="flex:1">Unduh</button></div>
+</div></div>
+<div class="mo" id="mf"><div class="md" id="mfb"></div></div>
+<div class="mo" id="mt"><div class="md" id="mtb"></div></div>
+
+</main>
+
+<footer class="ft"><div class="w ftw">
+  <div class="fb"><span class="logo sm" id="lg2">P</span><div><b id="fb">Pelajar Islam Indonesia</b><small>© <span id="yr"></span> Hak Cipta Dilindungi</small></div></div>
+  <nav class="fl2" id="fn2"></nav><div class="fc" id="fc2"></div>
+</div></footer>
+
+<nav class="tab" id="tb"></nav>
+<div id="toast"></div>
+
+<script src="app.js?v=f20f9249" defer></script>
+</body>
+</html>
